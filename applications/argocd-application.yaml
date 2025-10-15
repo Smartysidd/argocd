@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-app
+  namespace: argocd
+  labels:
+    app: backend-app
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+    # The application will be deployed into this namespace
+    namespace: backend-ns
+  project: default
+  source:
+    # !!! REPLACE THIS WITH YOUR STUDENT'S GITHUB REPO URL !!!
+    repoURL: https://github.com/YOUR_USERNAME/argocd-app.git
+    targetRevision: HEAD
+    path: manifests
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
